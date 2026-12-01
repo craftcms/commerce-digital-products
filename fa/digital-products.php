@@ -7,7 +7,7 @@ return [
     'Any related asset' => 'هر فایل پروژه مرتبط',
     'Are you sure you want to delete the selected products?' => 'از پاک کردن محصولات انتخاب شده مطمئن هستید؟',
     'Associated Order' => 'سفارش مرتبط',
-    'At least one site must be enabled for the product type.' => 'حداقل یک سایت باید برای نوع محصول فعال باشد.',
+    'At least one site must be enabled for the product type.' => 'دست‌کم یک سایت باید برای این نوع محصول فعال باشد.',
     'Auto-assign licenses on purchase' => 'اختصاص خودکار لایسنس‌ها هنگام خرید',
     'Auto-assign licenses on registration' => 'اختصاص خودکار لایسنس‌ها هنگام ثبت‌نام',
     'Automatic SKU Format' => 'فرمت خودکار SKU',
