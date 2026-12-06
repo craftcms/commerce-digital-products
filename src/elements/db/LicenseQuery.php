@@ -391,8 +391,8 @@ class LicenseQuery extends ElementQuery
         }
 
         if (isset($this->licenseKey)) {
-            // License keys are secrets, so only match them exactly, and abort if it's not a non-empty string
-            if (!is_string($this->licenseKey) || $this->licenseKey === '') {
+            // License keys are secrets, so only match them exactly, and abort if it's empty
+            if ($this->licenseKey === '') {
                 return false;
             }
             $this->subQuery->andWhere(['digitalproducts_licenses.licenseKey' => $this->licenseKey]);
