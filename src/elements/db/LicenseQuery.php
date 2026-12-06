@@ -307,7 +307,9 @@ class LicenseQuery extends ElementQuery
     /**
      * Sets the [[licenseKey]] property.
      *
-     * @param string|string[] $value The property value
+     * The license key is matched exactly. Query syntax such as wildcards isn't supported.
+     *
+     * @param string|null $value The property value
      * @return static self reference
      */
     public function licenseKey(array|string|null $value): LicenseQuery
@@ -388,8 +390,12 @@ class LicenseQuery extends ElementQuery
             $this->subQuery->andWhere(Db::parseParam('digitalproducts_licenses.orderId', $this->orderId));
         }
 
-        if ($this->licenseKey) {
-            $this->subQuery->andWhere(Db::parseParam('digitalproducts_licenses.licenseKey', $this->licenseKey));
+        if (isset($this->licenseKey)) {
+            // License keys are secrets, so only match them exactly, and abort if it's not a non-empty string
+            if (!is_string($this->licenseKey) || $this->licenseKey === '') {
+                return false;
+            }
+            $this->subQuery->andWhere(['digitalproducts_licenses.licenseKey' => $this->licenseKey]);
         }
 
         return parent::beforePrepare();
