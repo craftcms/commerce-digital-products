@@ -307,7 +307,9 @@ class LicenseQuery extends ElementQuery
     /**
      * Sets the [[licenseKey]] property.
      *
-     * @param string|string[] $value The property value
+     * The license key is matched exactly, ignoring surrounding whitespace. Query syntax such as wildcards isn't supported.
+     *
+     * @param string|null $value The property value
      * @return static self reference
      */
     public function licenseKey(array|string|null $value): LicenseQuery
@@ -388,8 +390,14 @@ class LicenseQuery extends ElementQuery
             $this->subQuery->andWhere(Db::parseParam('digitalproducts_licenses.orderId', $this->orderId));
         }
 
-        if ($this->licenseKey) {
-            $this->subQuery->andWhere(Db::parseParam('digitalproducts_licenses.licenseKey', $this->licenseKey));
+        if (isset($this->licenseKey)) {
+            // License keys are secrets, so only match them exactly, and abort if it's empty.
+            // Trim it, as Db::parseParam() did, so keys pasted with surrounding whitespace still match.
+            $licenseKey = trim($this->licenseKey);
+            if ($licenseKey === '') {
+                return false;
+            }
+            $this->subQuery->andWhere(['digitalproducts_licenses.licenseKey' => $licenseKey]);
         }
 
         return parent::beforePrepare();
