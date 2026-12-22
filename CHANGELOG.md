@@ -1,6 +1,6 @@
 # Release Notes for Digital Products
 
-## Unreleased
+## 5.2.0 - 2026-12-21
 
 - Control panel messages now use typographic quotes and apostrophes. ([#124](https://github.com/craftcms/commerce-digital-products/pull/124))
 - Digital Products is now translated into 33 languages. ([#122](https://github.com/craftcms/commerce-digital-products/pull/122))
