@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Control panel messages now use typographic quotes and apostrophes.
-- Digital Products is now translated into 33 languages.
-- Fixed control panel strings that weren’t translatable or used the wrong translation category.
+- Control panel messages now use typographic quotes and apostrophes. ([#124](https://github.com/craftcms/commerce-digital-products/pull/124))
+- Digital Products is now translated into 33 languages. ([#122](https://github.com/craftcms/commerce-digital-products/pull/122))
+- Fixed control panel strings that weren’t translatable or used the wrong translation category. ([#122](https://github.com/craftcms/commerce-digital-products/pull/122))
 
 ## 5.1.0 - 2026-11-12
 
