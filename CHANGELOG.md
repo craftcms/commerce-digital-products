@@ -5,6 +5,9 @@
 - Control panel messages now use typographic quotes and apostrophes. ([#124](https://github.com/craftcms/commerce-digital-products/pull/124))
 - Digital Products is now translated into 33 languages. ([#122](https://github.com/craftcms/commerce-digital-products/pull/122))
 - Fixed control panel strings that weren’t translatable or used the wrong translation category. ([#122](https://github.com/craftcms/commerce-digital-products/pull/122))
+- The `licenseKey` license query param now only matches whole license keys, ignoring surrounding whitespace. Wildcards, comma-separated lists, `not`, and `:empty:` are no longer supported.
+- The `licenseKey` license query param now returns no results when set to an empty string, rather than being ignored. Set it to `null` to skip the filter.
+- Fixed a [high-severity](https://github.com/craftcms/cms/security/policy#severity--remediation) authorization bypass vulnerability. (GHSA-xp57-wwcv-47rv)
 
 ## 5.1.0 - 2026-11-12
 

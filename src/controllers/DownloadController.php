@@ -36,6 +36,10 @@ class DownloadController extends BaseController
         $request = Craft::$app->getRequest();
         $licenseKey = $request->getRequiredParam('licenseKey');
 
+        if (!is_string($licenseKey) || $licenseKey === '') {
+            throw new NotFoundHttpException();
+        }
+
         $license = License::find()->licenseKey($licenseKey)->one();
         $product = $license ? $license->getProduct() : null;
 
